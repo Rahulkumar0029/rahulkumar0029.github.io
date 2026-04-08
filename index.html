@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rahul Kumar Bishnoi - B.Tech CSE AI/ML Student | AI Builder | Startup Developer | Premium Portfolio">
+    <meta name="keywords" content="Rahul Kumar Bishnoi, AI, ML, Computer Vision, Startup, Developer, Portfolio, India">
+    <meta name="author" content="Rahul Kumar Bishnoi">
+    <meta name="theme-color" content="#0a0e27">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Rahul Kumar Bishnoi - AI/ML Developer & Startup Builder">
+    <meta property="og:description" content="Premium portfolio of Rahul Kumar Bishnoi - B.Tech CSE student building AI solutions, startups, and real-world tech products.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rahulkumarbishnoi.com">
+    <meta property="og:image" content="[Add Profile Image URL]">
+    
+    <title>Rahul Kumar Bishnoi | AI Developer & Startup Builder</title>
+    <link rel="canonical" href="https://rahulkumarbishnoi.com">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-container">
+        <div class="gradient-bg"></div>
+        <div class="particles-container" id="particles"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <span class="logo-text">RKB</span>
+                <span class="logo-dot"></span>
+            </div>
+            
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+                <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+                <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+                <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
+                <li><a href="#journey" class="nav-link" data-section="journey">Journey</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    Hi, I'm <span class="gradient-text">Rahul Kumar Bishnoi</span>
+                </h1>
+                
+                <div class="hero-subtitle">
+                    <span class="typing-text" id="typingText"></span>
+                    <span class="cursor"></span>
+                </div>
+                
+                <p class="hero-description">
+                    Building real-world tech solutions through innovation, ambition, and relentless learning. 
+                    A B.Tech CSE student passionate about AI, startups, and creating meaningful impact.
+                </p>
+                
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="https://github.com/[Your-GitHub]" target="_blank" class="social-icon" title="GitHub">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                        </svg>
+                    </a>
+                    <a href="https://linkedin.com/in/[Your-LinkedIn]" target="_blank" class="social-icon" title="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                    <a href="mailto:[Your-Email]@gmail.com" class="social-icon" title="Email">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/[Your-Instagram]" target="_blank" class="social-icon" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="profile-circle">
+                    <img src="[Add Profile Image URL]" alt="Rahul Kumar Bishnoi" class="profile-img">
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="scroll-down"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        I'm a <strong>B.Tech Computer Science Engineering student specializing in AI/ML</strong>, 
+                        driven by a passion for building impactful technology solutions. My journey is rooted in 
+                        the values of innovation, discipline, and practical implementation.
+                    </p>
+                    
+                    <p>
+                        Beyond code and algorithms, I'm deeply interested in <strong>AI engineering, smart systems, 
+                        and startup building</strong>. I don't just want to study technology—I want to create products 
+                        that solve real-world problems and make a tangible difference.
+                    </p>
+                    
+                    <p>
+                        At my core, I balance <strong>ambition with grounding</strong>. I come from a background that 
+                        taught me the value of hard work, simplicity, and staying connected to real-world needs. 
+                        This perspective shapes how I approach technology: not as an abstract pursuit, but as a tool 
+                        for creating meaningful impact.
+                    </p>
+                    
+                    <p>
+                        My interests span <strong>computer vision, smart city systems, web development, and product thinking</strong>. 
+                        I'm fascinated by how technology intersects with human needs, culture, and innovation.
+                    </p>
+                    
+                    <p class="about-tagline">
+                        <em>"Rooted in values. Driven by innovation. Building the future, one project at a time."</em>
+                    </p>
+                </div>
+                
+                <div class="about-features">
+                    <div class="feature-box">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Goal-Oriented</h3>
+                        <p>Building products with clear purpose and real-world impact</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Startup-Minded</h3>
+                        <p>Thinking like a founder, solving problems at scale</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🧠</div>
+                        <h3>AI Enthusiast</h3>
+                        <p>Passionate about AI/ML, computer vision, and smart systems</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🌍</div>
+                        <h3>Grounded</h3>
+                        <p>Connected to culture, roots, and real-world challenges</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            
+            <div class="education-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>B.Tech in Computer Science Engineering (AI/ML Specialization)</h3>
+                        <p class="institution">GD Goenka University, Sohna, India</p>
+                        <p class="duration">2022 - 2026</p>
+                        <p class="description">
+                            Building strong foundations in AI, machine learning, data structures, and algorithms. 
+                            Focused on applied learning through projects, hackathons, and building real-world solutions.
+                            Deep interest in computer vision, startup development, and product thinking.
+                        </p>
+                        <div class="education-tags">
+                            <span class="tag">AI/ML</span>
+                            <span class="tag">CSE</span>
+                            <span class="tag">Computer Vision</span>
+                            <span class="tag">Startups</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Senior Secondary Education</h3>
+                        <p class="institution">[Your School Name], [City], India</p>
+                        <p class="duration">[Years]</p>
+                        <p class="description">
+                            Strong foundation in mathematics, physics, and chemistry. 
+                            Developed early interest in technology and problem-solving.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Expertise</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3 class="category-title">Programming Languages</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-name">Python</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">C++</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">JavaScript</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">HTML & CSS</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3 class="category-title">Web Development</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-name">Frontend Development</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Responsive Design</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">GitHub Pages</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Web Deployment</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3 class="category-title">AI & Machine Learning</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-name">Machine Learning</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Computer Vision</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">OpenCV & YOLO</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 82%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Data Analysis</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 78%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3 class="category-title">Tools & Platforms</h3>
+                    <div class="skill-tags">
+                        <span class="skill-badge">Git & GitHub</span>
+                        <span class="skill-badge">VS Code</span>
+                        <span class="skill-badge">MongoDB</span>
+                        <span class="skill-badge">Firebase</span>
+                        <span class="skill-badge">Cloudinary</span>
+                        <span class="skill-badge">Linux</span>
+                        <span class="skill-badge">Jupyter Notebook</span>
+                        <span class="skill-badge">Figma</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Showcasing innovation, ambition, and real-world problem-solving</p>
+            
+            <div class="projects-grid">
+                <!-- Project 1: Sponexus -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">🚀</div>
+                        <h3 class="project-title">Sponexus</h3>
+                    </div>
+                    <p class="project-description">
+                        A smart two-sided marketplace platform that bridges the gap between event organizers 
+                        and sponsors. Using intelligent matching systems to connect the right opportunities with 
+                        the right partners. A startup-style product built with real business logic.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Startup</span>
+                        <span class="tag">Marketplace</span>
+                        <span class="tag">Product Strategy</span>
+                        <span class="tag">Web Platform</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Live Demo</a>
+                        <a href="https://github.com/[Your-GitHub]" class="project-link" target="_blank">GitHub</a>
+                        <a href="#" class="project-link">Case Study</a>
+                    </div>
+                </div>
+                
+                <!-- Project 2: Vehicle Detection System -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">📹</div>
+                        <h3 class="project-title">Vehicle Detection & Counting System</h3>
+                    </div>
+                    <p class="project-description">
+                        Smart city surveillance system using computer vision and YOLO technology to detect 
+                        and accurately count vehicles from camera feeds. Enables real-world traffic monitoring 
+                        and data collection for urban planning.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">AI</span>
+                        <span class="tag">Computer Vision</span>
+                        <span class="tag">YOLO</span>
+                        <span class="tag">Smart City</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Demo</a>
+                        <a href="https://github.com/[Your-GitHub]" class="project-link" target="_blank">GitHub</a>
+                        <a href="#" class="project-link">Details</a>
+                    </div>
+                </div>
+                
+                <!-- Project 3: Heart Tic-Tac-Toe -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">❤️</div>
+                        <h3 class="project-title">Heart Tic-Tac-Toe</h3>
+                    </div>
+                    <p class="project-description">
+                        A creative interactive game with custom heart-based themes and unique UI design. 
+                        Demonstrates product thinking, game mechanics, and creative web development. 
+                        Fun, playful, yet polished execution.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Game Dev</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">UI Design</span>
+                        <span class="tag">Creativity</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Play Now</a>
+                        <a href="https://github.com/[Your-GitHub]" class="project-link" target="_blank">GitHub</a>
+                        <a href="#" class="project-link">Design Brief</a>
+                    </div>
+                </div>
+                
+                <!-- Project 4: Cloud Healthcare -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">☁️</div>
+                        <h3 class="project-title">Cloud Healthcare Data Management</h3>
+                    </div>
+                    <p class="project-description">
+                        Research and development project focused on secure cloud computing solutions for 
+                        healthcare data management. Explores digital transformation, data security, and 
+                        modern cloud architecture in the healthcare sector.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Cloud Computing</span>
+                        <span class="tag">Healthcare Tech</span>
+                        <span class="tag">Research</span>
+                        <span class="tag">Security</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Research Paper</a>
+                        <a href="#" class="project-link">Whitepaper</a>
+                        <a href="#" class="project-link">Details</a>
+                    </div>
+                </div>
+                
+                <!-- Project 5: Aanshi Business Website -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">🌾</div>
+                        <h3 class="project-title">Aanshi Fertilizers Website</h3>
+                    </div>
+                    <p class="project-description">
+                        Professional website development for an agricultural business. Features modern 
+                        product pages, responsive design, and business logic integration. Real-world 
+                        deployment experience for a functional e-commerce platform.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Web Dev</span>
+                        <span class="tag">Business</span>
+                        <span class="tag">E-Commerce</span>
+                        <span class="tag">Deployment</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Visit Site</a>
+                        <a href="https://github.com/[Your-GitHub]" class="project-link" target="_blank">GitHub</a>
+                        <a href="#" class="project-link">Case Study</a>
+                    </div>
+                </div>
+                
+                <!-- Project 6: Green Finance -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">🌱</div>
+                        <h3 class="project-title">Green Finance & Sustainability</h3>
+                    </div>
+                    <p class="project-description">
+                        Academic research on green finance as a tool to mitigate climate change and 
+                        enable sustainable development. Explores innovative financial mechanisms for 
+                        environmental impact and long-term sustainability.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Research</span>
+                        <span class="tag">Sustainability</span>
+                        <span class="tag">Finance</span>
+                        <span class="tag">Climate Tech</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Paper</a>
+                        <a href="#" class="project-link">Presentation</a>
+                        <a href="#" class="project-link">Abstract</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications & Achievements</h2>
+            <p class="section-subtitle">Professional certifications and recognized accomplishments</p>
+            
+            <div class="certifications-grid">
+                <!-- Certification 1 -->
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <div class="cert-icon">🤖</div>
+                        <h3 class="cert-title">[AI/ML Certification Name]</h3>
+                    </div>
+                    <p class="cert-issuer">Issued by: [Platform/Organization]</p>
+                    <p class="cert-year">Year: [2024]</p>
+                    <p class="cert-description">Advanced machine learning and AI engineering concepts</p>
+                    <a href="#" class="cert-link">Verify Certificate →</a>
+                </div>
+                
+                <!-- Certification 2 -->
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <div class="cert-icon">☁️</div>
+                        <h3 class="cert-title">[Cloud Computing Certification]</h3>
+                    </div>
+                    <p class="cert-issuer">Issued by: [Platform/Organization]</p>
+                    <p class="cert-year">Year: [2024]</p>
+                    <p class="cert-description">Cloud infrastructure and deployment expertise</p>
+                    <a href="#" class="cert-link">Verify Certificate →</a>
+                </div>
+                
+                <!-- Certification 3 -->
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <div class="cert-icon">🏆</div>
+                        <h3 class="cert-title">[Hackathon/Workshop Certificate]</h3>
+                    </div>
+                    <p class="cert-issuer">Issued by: [Event/Organization]</p>
+                    <p class="cert-year">Year: [2024]</p>
+                    <p class="cert-description">Participation and achievement in innovation competitions</p>
+                    <a href="#" class="cert-link">View Credential →</a>
+                </div>
+                
+                <!-- Certification 4 -->
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <div class="cert-icon">📚</div>
+                        <h3 class="cert-title">[Development Skills Certification]</h3>
+                    </div>
+                    <p class="cert-issuer">Issued by: [Platform/Organization]</p>
+                    <p class="cert-year">Year: [2024]</p>
+                    <p class="cert-description">Web development, frontend, and responsive design</p>
+                    <a href="#" class="cert-link">Verify Certificate →</a>
+                </div>
+                
+                <!-- Certification 5 -->
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <div class="cert-icon">🔬</div>
+                        <h3 class="cert-title">[Computer Vision Course]</h3>
+                    </div>
+                    <p class="cert-issuer">Issued by: [Platform/Organization]</p>
+                    <p class="cert-year">Year: [2024]</p>
+                    <p class="cert-description">Advanced computer vision and image processing</p>
+                    <a href="#" class="cert-link">View Details →</a>
+                </div>
+                
+                <!-- Certification 6 - Placeholder -->
+                <div class="cert-card add-cert-card">
+                    <div class="add-cert-content">
+                        <div class="add-cert-icon">+</div>
+                        <p>Add More Certifications</p>
+                        <small>Update index.html as you earn more!</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey / Milestones Section -->
+    <section id="journey" class="journey">
+        <div class="container">
+            <h2 class="section-title">My Journey & Milestones</h2>
+            <p class="section-subtitle">From learning to building to scaling</p>
+            
+            <div class="journey-timeline">
+                <div class="journey-item">
+                    <div class="journey-dot"></div>
+                    <div class="journey-content">
+                        <h3>Started Exploring Tech & Development</h3>
+                        <p class="journey-year">2022</p>
+                        <p>
+                            Began my journey in computer science, discovering the power of code and innovation. 
+                            Started building small projects and learning web development fundamentals.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="journey-item">
+                    <div class="journey-dot"></div>
+                    <div class="journey-content">
+                        <h3>Built Creative & Technical Projects</h3>
+                        <p class="journey-year">2023</p>
+                        <p>
+                            Developed multiple projects including games, websites, and interactive applications. 
+                            Learned to combine creativity with technical execution.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="journey-item">
+                    <div class="journey-dot"></div>
+                    <div class="journey-content">
+                        <h3>Moved into AI/ML & Smart Systems</h3>
+                        <p class="journey-year">2023-2024</p>
+                        <p>
+                            Deep dive into machine learning, computer vision, and AI applications. 
+                            Built vehicle detection systems and explored real-world AI use cases.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="journey-item">
+                    <div class="journey-dot"></div>
+                    <div class="journey-content">
+                        <h3>Developed Startup Ideas & Products</h3>
+                        <p class="journey-year">2024</p>
+                        <p>
+                            Conceptualized and built Sponexus, a smart marketplace platform. 
+                            Started thinking like a founder, focusing on product strategy and real-world impact.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="journey-item">
+                    <div class="journey-dot"></div>
+                    <div class="journey-content">
+                        <h3>Working Toward AI Engineering & Product Building</h3>
+                        <p class="journey-year">2024-2026</p>
+                        <p>
+                            Focusing on scaling projects, building production-ready systems, and preparing for 
+                            opportunities in AI engineering, startup roles, and product development.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interests & Hobbies Section -->
+    <section id="hobbies" class="hobbies">
+        <div class="container">
+            <h2 class="section-title">Interests & Passions</h2>
+            <p class="section-subtitle">What drives my curiosity and inspires my work</p>
+            
+            <div class="hobbies-grid">
+                <div class="hobby-card">
+                    <div class="hobby-icon">🔬</div>
+                    <h3>Exploring Technology</h3>
+                    <p>Diving deep into emerging tech, experimenting with new tools, and understanding cutting-edge solutions.</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <div class="hobby-icon">🛠️</div>
+                    <h3>Building Projects</h3>
+                    <p>Creating products from scratch, turning ideas into functional, beautiful applications that solve real problems.</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <div class="hobby-icon">💡</div>
+                    <h3>Innovation Brainstorming</h3>
+                    <p>Exploring new ideas, design thinking, and finding creative solutions to everyday challenges.</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <div class="hobby-icon">🌾</div>
+                    <h3>Nature & Village Life</h3>
+                    <p>Connected to my roots, observing real-world problems, and understanding community needs grounded in reality.</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <div class="hobby-icon">🚀</div>
+                    <h3>Startup Strategy</h3>
+                    <p>Studying startups, understanding business models, and learning what makes products succeed in the market.</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎨</div>
+                    <h3>Design & Creativity</h3>
+                    <p>Appreciating good design, exploring UX/UI thinking, and building beautiful digital experiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Let's Connect</h2>
+            <p class="section-subtitle">Open to internships, projects, networking, and exciting opportunities</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">📧</div>
+                        <h3>Email</h3>
+                        <p><a href="mailto:[Your-Email]@gmail.com">[Your-Email]@gmail.com</a></p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">📍</div>
+                        <h3>Location</h3>
+                        <p>India</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">🔗</div>
+                        <h3>Social</h3>
+                        <div class="contact-socials">
+                            <a href="https://github.com/[Your-GitHub]" target="_blank">GitHub</a>
+                            <a href="https://linkedin.com/in/[Your-LinkedIn]" target="_blank">LinkedIn</a>
+                            <a href="https://instagram.com/[Your-Instagram]" target="_blank">Instagram</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="text" id="subject" name="subject" placeholder="Subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Rahul Kumar Bishnoi</h4>
+                    <p>B.Tech CSE (AI/ML) Student | Builder | Innovator</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Follow Me</h4>
+                    <div class="footer-socials">
+                        <a href="https://github.com/[Your-GitHub]" target="_blank">GitHub</a>
+                        <a href="https://linkedin.com/in/[Your-LinkedIn]" target="_blank">LinkedIn</a>
+                        <a href="https://instagram.com/[Your-Instagram]" target="_blank">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024-2026 Rahul Kumar Bishnoi. Designed & Built with Ambition & Passion.</p>
+                <p class="tagline">Rooted in values. Driven by innovation. Building the future.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14m7-7l-7-7-7 7"></path>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
