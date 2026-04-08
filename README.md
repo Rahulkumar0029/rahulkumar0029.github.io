@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🚀 Rahul Kumar Bishnoi's Personal Portfolio
 
 ## Welcome! 👋
@@ -548,3 +549,7 @@ Your premium portfolio is ready to impress! Share it with:
 
 *Built with ambition and innovation by Rahul Kumar Bishnoi*
 *"Rooted in values. Driven by innovation. Building the future."*
+=======
+# rahulkumar0029.github.io
+Personal portfolio of Rahul Kumar Bishnoi – AI/ML student, developer, and startup builder. Showcasing projects, certifications, and innovations.
+>>>>>>> c67a2a40906666a5fabace96cb2e5634f92d1c95
