@@ -44,6 +44,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
@@ -52,6 +53,7 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
+    width: 100%;
 }
 
 /* ============================================
@@ -211,12 +213,15 @@ h1, h2, h3, h4, h5, h6 {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 var(--spacing-lg);
+    width: 100%;
+    box-sizing: border-box;
 }
 
 section {
     position: relative;
     padding: 5rem var(--spacing-lg);
     min-height: auto;
+    overflow-x: hidden;
 }
 
 /* ============================================
@@ -439,6 +444,7 @@ section {
     justify-content: center;
     padding-top: 5rem;
     position: relative;
+    overflow: hidden;
 }
 
 .hero-content {
@@ -447,17 +453,23 @@ section {
     gap: var(--spacing-2xl);
     align-items: center;
     width: 100%;
+    min-width: 0;
 }
 
 .hero-text {
     animation: fadeInLeft 0.8s ease-out;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 .hero-title {
-    font-size: 3.5rem;
-    line-height: 1.1;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    line-height: 1.15;
     margin-bottom: var(--spacing-md);
     animation: fadeInUp 0.6s ease-out;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 .hero-subtitle {
@@ -497,6 +509,8 @@ section {
     margin-bottom: var(--spacing-lg);
     line-height: 1.8;
     max-width: 600px;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 .hero-cta {
@@ -544,6 +558,7 @@ section {
     align-items: center;
     animation: fadeInRight 0.8s ease-out;
     position: relative;
+    overflow: hidden;
 }
 
 /* Outer decorative ring */
@@ -554,6 +569,7 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 
 /* Spinning dashed orbit ring */
@@ -2083,10 +2099,6 @@ a.contact-detail-item:hover {
         max-width: 1400px;
     }
 
-    .hero-title {
-        font-size: 4.5rem;
-    }
-
     .hero-description {
         font-size: 1.3rem;
     }
@@ -2120,10 +2132,6 @@ a.contact-detail-item:hover {
 
     .hero-visual {
         order: -1;
-    }
-
-    .hero-title {
-        font-size: 2.8rem;
     }
 
     .hero-description {
@@ -2267,10 +2275,18 @@ a.contact-detail-item:hover {
         grid-template-columns: 1fr;
         gap: var(--spacing-lg);
         text-align: center;
+        width: 100%;
+        min-width: 0;
     }
 
-    .hero-title {
-        font-size: 2.2rem;
+    .hero-visual {
+        overflow: hidden;
+        width: 100%;
+    }
+
+    .profile-wrapper {
+        max-width: calc(100vw - 2.5rem);
+        max-height: calc(100vw - 2.5rem);
     }
 
     .hero-subtitle {
@@ -2440,11 +2456,6 @@ a.contact-detail-item:hover {
     /* Hero */
     .hero {
         padding: 5rem 1rem 2rem;
-    }
-
-    .hero-title {
-        font-size: 1.8rem;
-        line-height: 1.2;
     }
 
     .hero-subtitle {
