@@ -558,147 +558,159 @@ section {
     align-items: center;
     animation: fadeInRight 0.8s ease-out;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 }
 
-/* Outer decorative ring */
-.profile-wrapper {
+/* ── Portrait card ── */
+.profile-card {
     position: relative;
-    width: 380px;
-    height: 380px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 300px;
+    height: 400px;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    box-shadow:
+        0 0 0 1px rgba(0, 217, 255, 0.08),
+        0 0 40px rgba(0, 217, 255, 0.15),
+        0 30px 80px rgba(0, 0, 0, 0.6);
+    animation: float 5s ease-in-out infinite;
     flex-shrink: 0;
 }
 
-/* Spinning dashed orbit ring */
-.profile-wrapper::before {
-    content: '';
+/* Corner bracket accents */
+.card-corner {
     position: absolute;
-    inset: -12px;
-    border-radius: 50%;
-    border: 1.5px dashed rgba(0, 217, 255, 0.2);
-    animation: orbitSpin 20s linear infinite;
+    width: 22px;
+    height: 22px;
+    z-index: 3;
 }
 
-/* Solid accent outer ring */
-.profile-wrapper::after {
-    content: '';
+.card-corner-tl {
+    top: 10px; left: 10px;
+    border-top: 2px solid var(--accent-cyan);
+    border-left: 2px solid var(--accent-cyan);
+    border-radius: 4px 0 0 0;
+}
+.card-corner-tr {
+    top: 10px; right: 10px;
+    border-top: 2px solid var(--accent-green);
+    border-right: 2px solid var(--accent-green);
+    border-radius: 0 4px 0 0;
+}
+.card-corner-bl {
+    bottom: 46px; left: 10px;
+    border-bottom: 2px solid var(--accent-cyan);
+    border-left: 2px solid var(--accent-cyan);
+    border-radius: 0 0 0 4px;
+}
+.card-corner-br {
+    bottom: 46px; right: 10px;
+    border-bottom: 2px solid var(--accent-green);
+    border-right: 2px solid var(--accent-green);
+    border-radius: 0 0 4px 0;
+}
+
+/* Scan line sweep */
+.card-scanline {
     position: absolute;
-    inset: -2px;
-    border-radius: 50%;
-    background: conic-gradient(
-        from 0deg,
-        var(--accent-cyan) 0%,
-        var(--accent-green) 25%,
-        transparent 50%,
-        var(--accent-blue) 75%,
-        var(--accent-cyan) 100%
-    );
-    animation: orbitSpin 5s linear infinite;
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), white calc(100% - 2px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), white calc(100% - 2px));
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(to bottom,
+        transparent 0%,
+        rgba(0, 217, 255, 0.04) 50%,
+        transparent 100%);
+    animation: scanDown 4s ease-in-out infinite;
     z-index: 2;
+    pointer-events: none;
 }
 
-@keyframes orbitSpin {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
+@keyframes scanDown {
+    0%   { top: -40%; }
+    100% { top: 100%; }
 }
 
-/* Glow backdrop behind photo */
-.profile-glow {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 40%,
-        rgba(0, 217, 255, 0.15) 0%,
-        rgba(0, 128, 255, 0.08) 50%,
-        transparent 70%);
-    animation: float 4s ease-in-out infinite;
-    z-index: 0;
-}
-
-.profile-circle {
-    width: 320px;
-    height: 320px;
-    border-radius: 50%;
-    border: 3px solid rgba(0, 217, 255, 0.5);
-    overflow: hidden;
-    position: relative;
-    box-shadow:
-        0 0 0 8px rgba(10, 14, 39, 1),
-        0 0 0 10px rgba(0, 217, 255, 0.15),
-        0 0 50px rgba(0, 217, 255, 0.2),
-        0 20px 60px rgba(0, 0, 0, 0.6);
-    animation: float 4s ease-in-out infinite;
-    z-index: 1;
-}
-
+/* Photo */
 .profile-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 15%;
-    filter: contrast(1.05) brightness(1.02);
+    object-position: center top;
+    display: block;
 }
 
-/* Subtle shine sweep */
-.profile-circle::after {
-    content: '';
+/* Bottom label */
+.profile-card-label {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        135deg,
-        rgba(255,255,255,0.08) 0%,
-        transparent 50%,
-        rgba(0, 217, 255, 0.05) 100%
-    );
-    pointer-events: none;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.6rem 1rem;
+    background: rgba(10, 14, 39, 0.85);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(0, 217, 255, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    z-index: 3;
 }
 
-/* Floating accent dots */
-.profile-dot {
-    position: absolute;
-    border-radius: 50%;
-    background: var(--accent-cyan);
-    animation: float 3s ease-in-out infinite;
-}
-
-.profile-dot-1 {
-    width: 10px;
-    height: 10px;
-    top: 8%;
-    right: 10%;
-    background: var(--accent-green);
-    animation-delay: 0.5s;
-    box-shadow: 0 0 10px var(--accent-green);
-}
-
-.profile-dot-2 {
+.profile-card-dot {
     width: 7px;
     height: 7px;
-    bottom: 12%;
-    left: 8%;
-    background: var(--accent-cyan);
-    animation-delay: 1.2s;
-    box-shadow: 0 0 8px var(--accent-cyan);
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 6px var(--accent-green);
+    animation: pulse 2s ease-in-out infinite;
+    flex-shrink: 0;
 }
 
-.profile-dot-3 {
-    width: 5px;
-    height: 5px;
-    top: 50%;
-    right: 4%;
-    background: var(--accent-blue);
-    animation-delay: 0.8s;
-    box-shadow: 0 0 6px var(--accent-blue);
+/* Floating stat chips */
+.profile-stat {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    background: rgba(10, 14, 39, 0.9);
+    border: 1px solid rgba(0, 217, 255, 0.25);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    animation: float 4s ease-in-out infinite;
+    z-index: 4;
+}
+
+.stat-emoji { font-size: 0.9rem; }
+
+.profile-stat-1 {
+    top: 10%;
+    right: -30px;
+    animation-delay: 0s;
+    border-color: rgba(0, 255, 136, 0.3);
+}
+.profile-stat-2 {
+    top: 42%;
+    right: -40px;
+    animation-delay: 1s;
+    border-color: rgba(0, 217, 255, 0.3);
+}
+.profile-stat-3 {
+    bottom: 18%;
+    right: -25px;
+    animation-delay: 2s;
+    border-color: rgba(124, 58, 237, 0.4);
 }
 
 @keyframes float {
     0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-16px); }
+    50%       { transform: translateY(-10px); }
 }
 
 /* Scroll Indicator */
@@ -2120,17 +2132,15 @@ a.contact-detail-item:hover {
         gap: 2rem;
     }
 
-    .profile-wrapper {
-        width: 340px;
-        height: 340px;
+    .profile-card {
+        width: 260px;
+        height: 350px;
     }
 
-    .profile-circle {
-        width: 280px;
-        height: 280px;
-    }
+    .profile-stat-1 { right: -20px; }
+    .profile-stat-2 { right: -25px; }
+    .profile-stat-3 { right: -15px; }
 }
-
 /* ── Tablet (≤992px) ── */
 @media (max-width: 992px) {
     .hero-content,
@@ -2298,11 +2308,6 @@ a.contact-detail-item:hover {
         width: 100%;
     }
 
-    .profile-wrapper {
-        max-width: calc(100vw - 2.5rem);
-        max-height: calc(100vw - 2.5rem);
-    }
-
     .hero-subtitle {
         font-size: 1.15rem;
         justify-content: center;
@@ -2315,16 +2320,18 @@ a.contact-detail-item:hover {
 
     .hero-visual {
         order: -1;
+        overflow: visible;
+        padding: 0 2.5rem;
     }
 
-    .profile-wrapper {
-        width: 240px;
-        height: 240px;
+    .profile-card {
+        width: 220px;
+        height: 300px;
     }
 
-    .profile-circle {
-        width: 200px;
-        height: 200px;
+    /* hide stat chips on mobile — no room */
+    .profile-stat {
+        display: none;
     }
 
     .hero-cta {
@@ -2480,14 +2487,10 @@ a.contact-detail-item:hover {
         font-size: 0.93rem;
     }
 
-    .profile-wrapper {
-        width: 200px;
-        height: 200px;
-    }
-
-    .profile-circle {
-        width: 160px;
-        height: 160px;
+    .profile-card {
+        width: 180px;
+        height: 240px;
+        border-radius: 1rem;
     }
 
     /* About */
@@ -2573,13 +2576,10 @@ a.contact-detail-item:hover {
     }
 
     .profile-wrapper {
-        width: 170px;
-        height: 170px;
-    }
-
-    .profile-circle {
-        width: 140px;
-        height: 140px;
+    .profile-card {
+        width: 160px;
+        height: 210px;
+        border-radius: 0.8rem;
     }
 }
 
