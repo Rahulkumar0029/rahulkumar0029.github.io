@@ -271,35 +271,57 @@ function initializeContactForm() {
 }
 
 function handleFormSubmit(e) {
-    e.preventDefault();
-    
     const form = e.target;
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const subject = document.getElementById('subject').value;
-    const message = document.getElementById('message').value;
-    
-    // Validate form
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    // Client-side validation — let Formspree handle the actual send
     if (!name || !email || !subject || !message) {
-        showNotification('Please fill all fields', 'error');
+        e.preventDefault();
+        showNotification('Please fill in all fields.', 'error');
         return;
     }
-    
-    // Validate email
+
     if (!isValidEmail(email)) {
-        showNotification('Please enter a valid email', 'error');
+        e.preventDefault();
+        showNotification('Please enter a valid email address.', 'error');
         return;
     }
-    
-    // Since this is a static site, we'll show a success message
-    // In production, this would send to a backend or mail service
-    showNotification('Message sent successfully! I will get back to you soon.', 'success');
-    
-    // Reset form
-    form.reset();
-    
-    // You can uncomment the following to integrate with a backend:
-    // sendFormData({ name, email, subject, message });
+
+    // Show sending state
+    submitBtn.textContent = 'Sending…';
+    submitBtn.disabled = true;
+
+    // Formspree will POST and redirect back; intercept with fetch for a smooth UX
+    e.preventDefault();
+    const data = new FormData(form);
+
+    fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+    })
+    .then(res => {
+        if (res.ok) {
+            showNotification('Message sent! I\'ll get back to you soon. 🚀', 'success');
+            form.reset();
+        } else {
+            return res.json().then(data => {
+                const errorMsg = data.errors ? data.errors.map(e => e.message).join(', ') : 'Something went wrong. Try emailing directly.';
+                showNotification(errorMsg, 'error');
+            });
+        }
+    })
+    .catch(() => {
+        showNotification('Network error. Please email me directly at rahulkumarbishnoipb@gmail.com', 'error');
+    })
+    .finally(() => {
+        submitBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message`;
+        submitBtn.disabled = false;
+    });
 }
 
 function isValidEmail(email) {
