@@ -275,6 +275,21 @@ section {
     box-shadow: 0 0 30px rgba(0, 217, 255, 0.4);
 }
 
+/* Nav overlay for mobile menu backdrop */
+.nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 998;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.nav-overlay.active {
+    display: block;
+}
+
 /* ============================================
    6. NAVBAR
    ============================================ */
@@ -1742,53 +1757,176 @@ section {
    19. RESPONSIVENESS
    ============================================ */
 
+/* ── Large screens (1600px+) ── */
+@media (min-width: 1600px) {
+    .container,
+    .navbar-container {
+        max-width: 1400px;
+    }
+
+    .hero-title {
+        font-size: 4.5rem;
+    }
+
+    .hero-description {
+        font-size: 1.3rem;
+    }
+}
+
+/* ── Laptop / Medium (≤1200px) ── */
+@media (max-width: 1200px) {
+    .hero-content {
+        gap: 2rem;
+    }
+
+    .profile-circle {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+/* ── Tablet (≤992px) ── */
+@media (max-width: 992px) {
+    .hero-content,
+    .about-content,
+    .contact-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-visual {
+        order: -1;
+    }
+
+    .hero-title {
+        font-size: 2.8rem;
+    }
+
+    .hero-description {
+        margin: 0 auto;
+    }
+
+    .hero-cta {
+        justify-content: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+
+    .about-features {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Skills: collapse two-column layout to single column */
+    .skills-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .certifications-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hobbies-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-info {
+        order: 2;
+    }
+
+    .contact-form {
+        order: 1;
+    }
+
+    .contact-socials {
+        justify-content: center;
+    }
+}
+
+/* ── Mobile (≤768px) ── */
 @media (max-width: 768px) {
     :root {
         --spacing-xl: 2rem;
         --spacing-2xl: 3rem;
     }
 
+    section {
+        padding: 3.5rem 1.25rem;
+    }
+
     .section-title {
         font-size: 2rem;
     }
 
+    /* Navbar */
     .nav-menu {
         position: fixed;
-        left: -100%;
-        top: 5rem;
+        top: 0;
+        right: -100%;
+        bottom: 0;
+        width: min(280px, 80vw);
         flex-direction: column;
-        background: rgba(10, 14, 39, 0.98);
-        width: 100%;
-        text-align: center;
-        transition: 0.3s;
-        padding: var(--spacing-lg) 0;
-        border-bottom: 1px solid var(--glass-border);
-        gap: 1rem;
+        background: rgba(5, 8, 18, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-left: 1px solid var(--glass-border);
+        padding: 5rem 2rem 2rem;
+        gap: 0.75rem;
+        transition: right 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        z-index: 999;
+        list-style: none;
+        overflow-y: auto;
     }
 
     .nav-menu.active {
-        left: 0;
+        right: 0;
+    }
+
+    .nav-link {
+        font-size: 1.05rem;
+        padding: 0.6rem 0;
+        display: block;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        width: 100%;
     }
 
     .hamburger {
         display: flex;
+        z-index: 1002;
     }
 
+    /* Hero */
     .hero {
-        padding-top: 3rem;
+        padding: 6rem 1.25rem 2.5rem;
     }
 
     .hero-content {
         grid-template-columns: 1fr;
         gap: var(--spacing-lg);
+        text-align: center;
     }
 
     .hero-title {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
     }
 
     .hero-subtitle {
-        font-size: 1.2rem;
+        font-size: 1.15rem;
+        justify-content: center;
+    }
+
+    .hero-description {
+        font-size: 0.98rem;
+        margin: 0 auto;
     }
 
     .hero-visual {
@@ -1796,89 +1934,121 @@ section {
     }
 
     .profile-circle {
-        width: 250px;
-        height: 250px;
+        width: 200px;
+        height: 200px;
     }
 
     .hero-cta {
         flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
     }
 
     .hero-cta .btn {
         width: 100%;
+        text-align: center;
     }
 
+    .social-icons {
+        justify-content: center;
+    }
+
+    /* About */
     .about-content {
         grid-template-columns: 1fr;
     }
 
     .about-features {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Skills */
+    .skills-layout {
         grid-template-columns: 1fr;
     }
 
-    .contact-content {
-        grid-template-columns: 1fr;
+    .skills-categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    /* Grids */
     .projects-grid,
     .certifications-grid,
     .hobbies-grid {
         grid-template-columns: 1fr;
     }
 
-    .timeline-item,
+    /* Timeline */
+    .timeline-item {
+        grid-template-columns: 24px 1fr;
+        gap: 0.75rem;
+    }
+
     .journey-item {
-        grid-template-columns: 30px 1fr;
+        grid-template-columns: 24px 1fr;
+        gap: 0.75rem;
     }
 
-    section {
-        padding: 3rem var(--spacing-md);
+    /* Contact */
+    .contact-content {
+        grid-template-columns: 1fr;
     }
 
-    .experience-links {
-        display: flex;
+    .contact-socials {
         flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-top: 0.8rem;
+        justify-content: flex-start;
     }
 
-    .experience-links a {
-        color: var(--accent-cyan);
-        font-size: 0.82rem;
-        text-decoration: none;
-        border: 1px solid rgba(0, 217, 255, 0.4);
-        border-radius: 999px;
-        padding: 0.35rem 0.65rem;
-    }
-
+    /* Back to top */
     .back-to-top {
-        bottom: 1rem;
-        right: 1rem;
-        width: 45px;
-        height: 45px;
+        bottom: 1.25rem;
+        right: 1.25rem;
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: var(--spacing-xl) 1.25rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
     }
 }
 
+/* ── Small Phones (≤480px) ── */
 @media (max-width: 480px) {
     :root {
         --spacing-xl: 1.5rem;
         --spacing-2xl: 2.5rem;
     }
 
-    .section-title {
-        font-size: 1.8rem;
+    section {
+        padding: 2.5rem 1rem;
     }
 
     .container {
-        padding: 0 var(--spacing-md);
+        padding: 0 1rem;
     }
 
+    .section-title {
+        font-size: 1.75rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.95rem;
+    }
+
+    /* Hero */
     .hero {
-        padding-top: 2rem;
+        padding: 5rem 1rem 2rem;
     }
 
     .hero-title {
-        font-size: 2rem;
+        font-size: 1.8rem;
+        line-height: 1.2;
     }
 
     .hero-subtitle {
@@ -1886,19 +2056,25 @@ section {
     }
 
     .hero-description {
-        font-size: 1rem;
+        font-size: 0.93rem;
     }
 
     .profile-circle {
-        width: 200px;
-        height: 200px;
+        width: 160px;
+        height: 160px;
     }
 
-    .social-icons {
-        width: 100%;
-        justify-content: flex-start;
+    /* About */
+    .about-features {
+        grid-template-columns: 1fr;
     }
 
+    .about-tagline {
+        font-size: 1rem;
+        padding: 0.75rem var(--spacing-sm);
+    }
+
+    /* Skills */
     .skills-layout {
         grid-template-columns: 1fr;
     }
@@ -1907,20 +2083,64 @@ section {
         grid-template-columns: 1fr;
     }
 
-    .skill-category {
-        padding: var(--spacing-md);
+    .skill-group {
+        min-height: auto;
     }
 
-    .footer-content {
-        gap: var(--spacing-lg);
+    /* Project links: allow wrapping on tiny screens */
+    .project-links {
+        flex-wrap: wrap;
     }
 
-    section {
-        padding: 2rem var(--spacing-md);
+    /* Timeline */
+    .journey-content h3,
+    .timeline-content h3 {
+        font-size: 1rem;
     }
 
-    .hero-cta {
+    /* Contact socials: stack on tiny screens */
+    .contact-socials {
         flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Footer */
+    .footer-socials {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .footer-bottom p {
+        font-size: 0.8rem;
+    }
+
+    /* Back to top */
+    .back-to-top {
+        width: 40px;
+        height: 40px;
+        bottom: 1rem;
+        right: 1rem;
+    }
+}
+
+/* ── Extra-small phones (≤360px) ── */
+@media (max-width: 360px) {
+    .hero-title {
+        font-size: 1.55rem;
+    }
+
+    .nav-menu {
+        width: 90vw;
+    }
+
+    .hero-cta .btn {
+        font-size: 0.9rem;
+        padding: 0.65rem 1.25rem;
+    }
+
+    .profile-circle {
+        width: 140px;
+        height: 140px;
     }
 }
 
@@ -2043,154 +2263,3 @@ section {
     color: var(--bg-dark);
 }
 
-/* =========================
-   RESPONSIVE MASTER FIX
-   ========================= */
-
-/* Large Screens (TV / 4K) */
-@media (min-width: 1600px) {
-    .container,
-    .navbar-container {
-        max-width: 1400px;
-    }
-
-    .hero-title {
-        font-size: 4.5rem;
-    }
-
-    .hero-description {
-        font-size: 1.3rem;
-    }
-}
-
-/* Laptop / Medium Screens */
-@media (max-width: 1200px) {
-    .hero-content {
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-    }
-
-    .profile-circle {
-        width: 300px;
-        height: 300px;
-    }
-}
-
-/* Tablet */
-@media (max-width: 992px) {
-    .hero-content,
-    .about-content,
-    .contact-content {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
-
-    .hero-visual {
-        order: -1;
-    }
-
-    .hero-title {
-        font-size: 2.5rem;
-    }
-
-    .hero-description {
-        margin: auto;
-    }
-
-    .about-features {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .projects-grid,
-    .certifications-grid,
-    .hobbies-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-
-    /* Navbar */
-    .nav-menu {
-        position: fixed;
-        top: 70px;
-        right: -100%;
-        width: 250px;
-        height: 100vh;
-        background: var(--bg-dark);
-        flex-direction: column;
-        padding: 2rem;
-        transition: 0.3s;
-    }
-
-    .nav-menu.active {
-        right: 0;
-    }
-
-    .hamburger {
-        display: flex;
-    }
-
-    /* Hero */
-    .hero {
-        padding: 6rem 1rem 2rem;
-    }
-
-    .hero-title {
-        font-size: 2rem;
-    }
-
-    .hero-subtitle {
-        font-size: 1.2rem;
-    }
-
-    .hero-description {
-        font-size: 0.95rem;
-    }
-
-    .hero-cta {
-        flex-direction: column;
-    }
-
-    .btn {
-        width: 100%;
-    }
-
-    /* Profile */
-    .profile-circle {
-        width: 220px;
-        height: 220px;
-    }
-
-    /* Sections */
-    section {
-        padding: 3rem 1rem;
-    }
-
-    .about-features {
-        grid-template-columns: 1fr;
-    }
-
-    .projects-grid,
-    .certifications-grid,
-    .hobbies-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Small Phones */
-@media (max-width: 480px) {
-    .hero-title {
-        font-size: 1.7rem;
-    }
-
-    .section-title {
-        font-size: 1.8rem;
-    }
-
-    .profile-circle {
-        width: 180px;
-        height: 180px;
-    }
-}

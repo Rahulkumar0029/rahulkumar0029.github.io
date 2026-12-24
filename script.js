@@ -125,18 +125,40 @@ function initializeNavigation() {
     const navMenu = document.getElementById('navMenu');
     const navLinks = document.querySelectorAll('.nav-link');
     const navbar = document.getElementById('navbar');
-    
+    const navOverlay = document.getElementById('navOverlay');
+
+    function openMenu() {
+        hamburger.classList.add('active');
+        navMenu.classList.add('active');
+        navOverlay.classList.add('active');
+        hamburger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        navOverlay.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+
     // Hamburger toggle
     hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
+        if (navMenu.classList.contains('active')) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
     });
+
+    // Close menu when overlay is clicked
+    navOverlay.addEventListener('click', closeMenu);
     
     // Close menu on link click
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
+            closeMenu();
             
             // Update active state
             navLinks.forEach(l => l.classList.remove('active'));
@@ -515,10 +537,14 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         const hamburger = document.getElementById('hamburger');
         const navMenu = document.getElementById('navMenu');
+        const navOverlay = document.getElementById('navOverlay');
         
         if (hamburger.classList.contains('active')) {
             hamburger.classList.remove('active');
             navMenu.classList.remove('active');
+            if (navOverlay) navOverlay.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
         }
     }
     
@@ -561,6 +587,18 @@ window.addEventListener('resize', () => {
     resizeTimer = setTimeout(() => {
         // Recalculate on resize if needed
         updateActiveNavLink();
+
+        // If resized back to desktop, close the mobile menu
+        if (window.innerWidth > 768) {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            const navOverlay = document.getElementById('navOverlay');
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+            if (navOverlay) navOverlay.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }
     }, 250);
 });
 
