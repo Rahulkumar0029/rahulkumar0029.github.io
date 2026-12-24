@@ -271,6 +271,8 @@ function initializeContactForm() {
 }
 
 function handleFormSubmit(e) {
+    e.preventDefault();
+
     const form = e.target;
     const name = document.getElementById('name').value.trim();
     const email = document.getElementById('email').value.trim();
@@ -278,50 +280,35 @@ function handleFormSubmit(e) {
     const message = document.getElementById('message').value.trim();
     const submitBtn = form.querySelector('button[type="submit"]');
 
-    // Client-side validation — let Formspree handle the actual send
+    // Validate
     if (!name || !email || !subject || !message) {
-        e.preventDefault();
         showNotification('Please fill in all fields.', 'error');
         return;
     }
 
     if (!isValidEmail(email)) {
-        e.preventDefault();
         showNotification('Please enter a valid email address.', 'error');
         return;
     }
 
-    // Show sending state
-    submitBtn.textContent = 'Sending…';
-    submitBtn.disabled = true;
+    // Build Gmail compose URL with form data pre-filled
+    const to = 'rahulkumarbishnoipb@gmail.com';
+    const gmailSubject = `[Portfolio] ${subject}`;
+    const gmailBody = `Hi Rahul,\n\n${message}\n\n---\nFrom: ${name}\nEmail: ${email}`;
+    const gmailURL = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(to)}&su=${encodeURIComponent(gmailSubject)}&body=${encodeURIComponent(gmailBody)}`;
 
-    // Formspree will POST and redirect back; intercept with fetch for a smooth UX
-    e.preventDefault();
-    const data = new FormData(form);
+    // Open Gmail compose in new tab
+    window.open(gmailURL, '_blank');
 
-    fetch(form.action, {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-    })
-    .then(res => {
-        if (res.ok) {
-            showNotification('Message sent! I\'ll get back to you soon. 🚀', 'success');
-            form.reset();
-        } else {
-            return res.json().then(data => {
-                const errorMsg = data.errors ? data.errors.map(e => e.message).join(', ') : 'Something went wrong. Try emailing directly.';
-                showNotification(errorMsg, 'error');
-            });
-        }
-    })
-    .catch(() => {
-        showNotification('Network error. Please email me directly at rahulkumarbishnoipb@gmail.com', 'error');
-    })
-    .finally(() => {
-        submitBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message`;
-        submitBtn.disabled = false;
-    });
+    showNotification('Gmail opened with your message pre-filled! 🚀', 'success');
+    form.reset();
+}
+
+function openGmailCompose(name, fromEmail, subject, message) {
+    const to = 'rahulkumarbishnoipb@gmail.com';
+    const body = `From: ${name} (${fromEmail})\n\n${message}`;
+    const url = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(url, '_blank');
 }
 
 function isValidEmail(email) {
