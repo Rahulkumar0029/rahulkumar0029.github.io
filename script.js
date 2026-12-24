@@ -68,11 +68,11 @@ function createParticle(container) {
 function initializeTypingAnimation() {
     const typingText = document.getElementById('typingText');
     const phrases = [
-        'B.Tech CSE (AI/ML) Student',
-        'AI & Startup Enthusiast',
-        'Builder | Innovator | Problem Solver',
-        'Creating Real-World Tech Solutions',
-        'Aspiring AI Engineer & Founder'
+        'Full-Stack Developer',
+        'AI & ML Engineer',
+        'Co-Founder & Director, SponExus',
+        'Junior Developer, RYM Grenergy',
+        'B.Tech CSE (AI & ML) Student'
     ];
     
     let phraseIndex = 0;
