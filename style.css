@@ -710,6 +710,14 @@ section {
     align-items: center;
     gap: 0.5rem;
     animation: fadeInDown 0.8s ease-out 0.4s both;
+    z-index: 1;
+    pointer-events: none;
+}
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeInDown 0.8s ease-out 0.4s both;
 }
 
 .scroll-indicator span {
@@ -2269,6 +2277,10 @@ a.contact-detail-item:hover {
     .hero {
         padding: 6rem 1.25rem 2.5rem;
         overflow: hidden;
+    }
+
+    .scroll-indicator {
+        display: none;
     }
 
     .hero-content {
