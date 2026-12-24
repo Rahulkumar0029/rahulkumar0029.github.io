@@ -1669,9 +1669,9 @@ a.contact-detail-item:hover {
    ============================================ */
 
 .footer {
-    background: rgba(5, 8, 18, 0.8);
+    background: rgba(5, 8, 18, 0.95);
     border-top: 1px solid var(--glass-border);
-    padding: var(--spacing-2xl) var(--spacing-lg);
+    padding: var(--spacing-2xl) 0 0;
 }
 
 .footer-content {
@@ -1679,72 +1679,167 @@ a.contact-detail-item:hover {
     margin: 0 auto;
     padding: 0 var(--spacing-lg);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: 1.8fr 1fr 1fr 1.4fr;
     gap: var(--spacing-2xl);
-    margin-bottom: var(--spacing-2xl);
+    padding-bottom: var(--spacing-2xl);
 }
 
-.footer-section h4 {
-    color: var(--accent-cyan);
-    margin-bottom: var(--spacing-md);
+/* Brand column */
+.footer-brand .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
-.footer-section p {
+.footer-tagline-main {
     color: var(--text-secondary);
-    line-height: 1.8;
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+    font-weight: 500;
 }
 
-.footer-section ul {
-    list-style: none;
-}
-
-.footer-section ul li {
-    margin-bottom: 0.5rem;
-}
-
-.footer-section ul li a {
+.footer-bio {
     color: var(--text-secondary);
-    text-decoration: none;
-    transition: var(--transition);
-}
-
-.footer-section ul li a:hover {
-    color: var(--accent-cyan);
-    transform: translateX(5px);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.8;
 }
 
 .footer-socials {
     display: flex;
-    gap: var(--spacing-md);
+    gap: 0.6rem;
+    flex-wrap: wrap;
 }
 
 .footer-socials a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: var(--text-secondary);
     text-decoration: none;
     transition: var(--transition);
 }
 
 .footer-socials a:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    background: rgba(0, 217, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Nav/Projects/Contact columns */
+.footer-section h4 {
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.footer-section ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.footer-section ul li a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.footer-section ul li a:hover {
+    color: var(--accent-cyan);
+    transform: translateX(4px);
+}
+
+.footer-contact-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-bottom: 0.6rem;
+}
+
+.footer-contact-line svg {
+    color: var(--accent-cyan);
+    flex-shrink: 0;
+}
+
+.footer-contact-line a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-contact-line a:hover {
     color: var(--accent-cyan);
 }
 
+.footer-resume-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--spacing-md);
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(0, 255, 136, 0.4);
+    border-radius: 0.4rem;
+    color: var(--accent-green);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: var(--transition);
+    background: rgba(0, 255, 136, 0.06);
+}
+
+.footer-resume-btn:hover {
+    background: rgba(0, 255, 136, 0.15);
+    border-color: var(--accent-green);
+    transform: translateY(-2px);
+}
+
+/* Bottom bar */
 .footer-bottom {
     max-width: 1200px;
     margin: 0 auto;
     padding: var(--spacing-lg);
     border-top: 1px solid var(--glass-border);
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 .footer-bottom p {
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+}
+
+.footer-name-highlight {
+    color: var(--accent-cyan);
+    font-weight: 600;
 }
 
 .tagline {
     color: var(--accent-green);
     font-style: italic;
-    margin-top: 0.5rem;
+    font-size: 0.82rem;
 }
 
 /* ============================================
@@ -1993,6 +2088,23 @@ a.contact-detail-item:hover {
     .form-row {
         grid-template-columns: 1fr;
     }
+
+    /* Footer: 2-column on tablet */
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-xl);
+        padding: 0 var(--spacing-md) var(--spacing-xl);
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.25rem;
+    }
 }
 
 /* ── Mobile (≤768px) ── */
@@ -2160,12 +2272,24 @@ a.contact-detail-item:hover {
 
     /* Footer */
     .footer {
-        padding: var(--spacing-xl) 1.25rem;
+        padding-top: var(--spacing-xl);
     }
 
     .footer-content {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
         gap: var(--spacing-xl);
+        padding: 0 1.25rem var(--spacing-xl);
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.25rem;
+        padding: var(--spacing-md) 1.25rem;
     }
 }
 
@@ -2256,9 +2380,17 @@ a.contact-detail-item:hover {
     }
 
     /* Footer */
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
     .footer-socials {
         flex-wrap: wrap;
-        gap: 0.75rem;
+        gap: 0.5rem;
     }
 
     .footer-bottom p {
